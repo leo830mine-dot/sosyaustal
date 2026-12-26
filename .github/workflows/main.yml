@@ -2,6 +2,7 @@ name: Build FLR Visuals
 
 on:
   workflow_dispatch:
+  push:
 
 jobs:
   build:
@@ -19,12 +20,16 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
 
       - name: Build
-        run: gradle build
+        working-directory: flr_v120
+        run: gradle build --no-daemon
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: flr-visuals-jar
-          path: build/libs/*.jar
+          path: flr_v120/build/libs/*.jar
+          if-no-files-found: error
